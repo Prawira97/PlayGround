@@ -51,6 +51,7 @@ function render(){
  const deck=document.getElementById('deck');deck.innerHTML='';cards.forEach((c,i)=>{const el=document.createElement('article');el.className='card'+(c.cost>state.coins?' locked':'');el.innerHTML=`<div class="card-type">${c.type}</div><h3>${c.name}</h3><p>${c.text}</p><div class="cost">◇ ${c.cost}</div>`;el.onclick=()=>play(i);deck.appendChild(el)})
 }
 function play(i){if(state.over)return;const c=cards[i];if(c.cost>state.coins)return toast('Not enough moments');state.coins-=c.cost;state.turn++;Object.entries(c.c).forEach(([k,v])=>state[k]=Math.max(0,Math.min(100,state[k]+v)));
+if(state.turn%2===0&&state.coins<3)state.coins++;
 const lines=['“I like the way you listen.”','“You have excellent timing.”','“Now I’m curious where this night could go.”','“Stay with me. There’s no rush.”','“That felt… honest.”','“Close, but not too close.”'];document.getElementById('quote').textContent='“'+lines[(state.turn-1)%lines.length]+'”';
 const ev=document.createElement('div');ev.className='event';ev.textContent=c.name+' — '+(c.cost===1?'a quiet choice':'a bold gesture');document.getElementById('events').prepend(ev);
 toast(c.cost===2?'A bold move':'+ '+c.type+'');if(state.turn>=7||state.trust>=90||state.desire>=80)setTimeout(end,500);render()}
